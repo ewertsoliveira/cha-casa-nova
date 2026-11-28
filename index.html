@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chá de casa nova da Jéssica e do Ewerton</title>
+  <meta name="description" content="Escolha um presente da lista, deixe seu nome e leve no dia 20 de dezembro.">
+  <meta property="og:title" content="Chá de casa nova da Jéssica e do Ewerton">
+  <meta property="og:description" content="Escolha um presente da lista, deixe seu nome e leve no dia 20 de dezembro.">
+  <meta name="theme-color" content="#6C8148">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="porta" aria-hidden="false">
+      <p class="porta-convite">Chá de casa nova</p>
+      <h1 class="porta-nomes">Jéssica<span class="e">&amp;</span>Ewerton</h1>
+      <span class="macaneta" aria-hidden="true"></span>
+    </div>
+    <div class="soleira"></div>
+    <p class="quando"><strong>20 de dezembro</strong><br>Condomínio Ideal Vila dos Sonhos</p>
+  </header>
+
+  <main>
+    <section class="como" aria-labelledby="como-titulo">
+      <h2 id="como-titulo">Como funciona</h2>
+      <ol>
+        <li><span>Escolha um presente da lista.</span></li>
+        <li><span>Toque em <b>Quero dar este</b> e deixe seu nome. Para os outros convidados, ele aparece como reservado.</span></li>
+        <li><span>Compre pela internet, na loja que preferir, e leve no dia do chá.</span></li>
+      </ol>
+    </section>
+
+    <p id="aviso-previa" class="aviso-previa" hidden>Prévia: as reservas feitas aqui não são salvas.</p>
+
+    <nav class="filtros" aria-label="Filtrar por cômodo" hidden></nav>
+
+    <div id="lista" aria-live="polite">
+      <p class="carregando">Carregando os presentes…</p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Com carinho, Jéssica e Ewerton.</p>
+  </footer>
+
+  <dialog id="janela" class="janela" aria-labelledby="janela-titulo">
+    <div id="janela-conteudo"></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/exemplo.js"></script>
+  <script src="js/lista.js"></script>
+</body>
+</html>

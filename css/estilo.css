@@ -1,0 +1,331 @@
+/* Chá de casa nova da Jéssica e do Ewerton
+   Paleta da casa: verde musgo e madeira puxando para barro. */
+:root {
+  --musgo: #6C8148;
+  --musgo-escuro: #4E5F33;
+  --barro: #B4693A;
+  --barro-escuro: #93522A;
+  --madeira: #8A5A36;
+  --linho: #EEF0E4;
+  --folha: #F8F9F1;
+  --tinta: #3B2A1E;
+  --tinta-suave: #6A5646;
+  --letra: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--letra);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--linho);
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; }
+p { margin: 0; }
+
+/* ---------- topo: a porta da casa nova ---------- */
+
+.topo {
+  background: var(--musgo);
+  color: var(--folha);
+  padding: 2.5rem 1.25rem 2rem;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.porta {
+  position: relative;
+  width: min(78vw, 340px);
+  aspect-ratio: 3 / 4;
+  background: var(--barro);
+  border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+  box-shadow: inset 0 0 0 10px var(--barro-escuro);
+}
+.porta-convite {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.9rem;
+  color: #F6E3D3;
+}
+.porta-nomes {
+  font-size: clamp(2.6rem, 12vw, 3.6rem);
+  font-weight: 750;
+  font-stretch: 78%;
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  display: grid;
+  gap: 0.15em;
+}
+.porta-nomes .e {
+  font-weight: 300;
+  font-size: 0.55em;
+  color: #F6E3D3;
+}
+.macaneta {
+  position: absolute;
+  right: 13%;
+  top: 60%;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--musgo-escuro);
+  box-shadow: 0 0 0 3px var(--barro-escuro);
+}
+.soleira {
+  width: min(92vw, 400px);
+  height: 12px;
+  background: var(--madeira);
+  border-radius: 3px;
+}
+.quando {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.quando strong { font-size: 1.35rem; font-weight: 700; }
+
+/* ---------- conteúdo ---------- */
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.como {
+  max-width: 36rem;
+  margin-bottom: 2rem;
+}
+.como h2 { font-size: 1.45rem; margin-bottom: 0.75rem; }
+.como ol {
+  margin: 0; padding: 0; list-style: none;
+  counter-reset: passo;
+  display: grid; gap: 0.7rem;
+}
+.como li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+.como li::before {
+  content: counter(passo);
+  width: 2rem; height: 2rem;
+  display: grid; place-items: center;
+  border-radius: 50% 50% 0 0;
+  background: var(--musgo);
+  color: var(--folha);
+  font-weight: 700;
+}
+
+.aviso-previa {
+  background: #F3DCC9;
+  color: var(--barro-escuro);
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  margin: 0 -1.25rem 1.5rem;
+  padding-left: 1.25rem; padding-right: 1.25rem;
+  scrollbar-width: none;
+}
+.filtros[hidden] { display: none; }
+.filtro {
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 2px solid var(--musgo);
+  background: transparent;
+  color: var(--musgo-escuro);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filtro[aria-pressed='true'] { background: var(--musgo); color: var(--folha); }
+
+.comodo { margin-bottom: 2.25rem; }
+.comodo[hidden] { display: none; }
+.comodo h2 {
+  font-size: 1.7rem;
+  font-stretch: 85%;
+  color: var(--madeira);
+  margin-bottom: 1rem;
+}
+
+.presentes {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.presente {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  background: var(--folha);
+  border-radius: 18px;
+  padding: 0.9rem;
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 8px 8px / 40% 40% 8px 8px;
+  overflow: hidden;
+  background: #DDE3CC;
+  align-self: start;
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto-vazia {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  font-size: 2.6rem;
+  font-weight: 750;
+  color: var(--musgo);
+  background: repeating-linear-gradient(90deg, #DDE3CC 0 12px, #D5DCC2 12px 13px);
+}
+.selo {
+  position: absolute;
+  left: 50%; bottom: 0.5rem;
+  transform: translateX(-50%);
+  background: var(--musgo-escuro);
+  color: var(--folha);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.esgotado .foto img, .esgotado .foto-vazia { filter: grayscale(0.7) opacity(0.6); }
+.esgotado h3 { color: var(--tinta-suave); }
+
+.corpo { display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.corpo h3 { font-size: 1.15rem; font-weight: 650; }
+.descricao { color: var(--tinta-suave); font-size: 0.98rem; }
+.valor { font-weight: 600; color: var(--barro-escuro); }
+.restam { font-size: 0.95rem; color: var(--musgo-escuro); font-weight: 600; }
+.meu {
+  font-weight: 600;
+  color: var(--musgo-escuro);
+}
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin-top: 0.5rem; }
+
+.botao {
+  font: inherit;
+  font-weight: 650;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.botao-principal { background: var(--barro); color: #fff; border: 0; }
+.botao-principal:hover { background: var(--barro-escuro); }
+.botao-principal:disabled { opacity: 0.6; cursor: wait; }
+.botao-link {
+  background: transparent;
+  color: var(--musgo-escuro);
+  border: 0;
+  padding-left: 0.25rem; padding-right: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.desistir {
+  font: inherit;
+  font-size: 0.9rem;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  flex-basis: 100%;
+  text-align: left;
+}
+
+:focus-visible { outline: 3px solid var(--barro); outline-offset: 2px; }
+.filtro:focus-visible, .botao:focus-visible { outline-color: var(--tinta); }
+
+.carregando, .falha { padding: 1.5rem 0; color: var(--tinta-suave); }
+.falha { display: grid; gap: 1rem; justify-items: start; color: var(--tinta); }
+
+/* ---------- janela de reserva ---------- */
+
+.janela {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 30rem;
+  margin: auto auto 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--folha);
+  color: var(--tinta);
+}
+.janela::backdrop { background: rgba(59, 42, 30, 0.55); }
+.janela[open] { animation: subir 0.22s ease-out; }
+#janela-conteudo { padding: 1.5rem 1.25rem 1.75rem; display: grid; gap: 1rem; }
+#janela-conteudo h2 { font-size: 1.35rem; padding-right: 1rem; }
+#janela-conteudo form { display: grid; gap: 1rem; }
+.campo { display: grid; gap: 0.35rem; }
+.campo label { font-weight: 600; }
+.campo input {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid #C9CFB6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--tinta);
+  width: 100%;
+}
+.campo input:focus { border-color: var(--musgo); outline: none; box-shadow: 0 0 0 3px rgba(108, 129, 72, 0.25); }
+.ajuda { font-size: 0.92rem; color: var(--tinta-suave); }
+.erro { color: #A63A1C; font-weight: 600; }
+.acoes-janela { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
+@keyframes subir { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+.rodape {
+  text-align: center;
+  padding: 1.5rem 1.25rem 2.5rem;
+  color: var(--tinta-suave);
+}
+
+/* ---------- telas maiores ---------- */
+
+@media (min-width: 760px) {
+  .topo { padding-top: 3.5rem; }
+  .presentes { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.25rem; }
+  .presente { grid-template-columns: 1fr; padding: 1rem 1rem 1.1rem; }
+  .foto { width: 72%; justify-self: center; }
+  .janela { margin: auto; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .janela[open] { animation: none; }
+}
