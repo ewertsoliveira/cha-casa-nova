@@ -269,7 +269,7 @@
         api.enviar({ acao: 'reservar', id: i.id, nome: nome, codigo: codigo }).then(function (res) {
           if (res && res.ok) {
             guardarMeu(i.id, true);
-            mensagem('Reservado com sucesso!', 'Obrigado, ' + nome.split(/\s+/)[0] + '. Agora é só comprar pela internet e levar no dia ' + DATA_CHA + '. Seu código é ' + codigo + '.', true);
+            mensagem('Reservado com sucesso!', 'Obrigado, ' + nome.split(/\s+/)[0] + '. Agora é só comprar pela internet e levar no dia ' + DATA_CHA + '. Se o anúncio deixar escolher a cor, prefira verde ou marrom; se for eletroportátil, 220 V. Seu código é ' + codigo + '.', true);
           } else if (res && res.erro === 'esgotado') {
             mensagem('Esse presente acabou de ser reservado', 'Outra pessoa chegou um pouquinho antes. Escolha outro presente da lista.', true);
           } else {
